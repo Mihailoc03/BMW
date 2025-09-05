@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW | Motors</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://kit.fontawesome.com/bccc32f622.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="sedan.png">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-left">
+      <a href="index.html"><img src="BMW_logo_(gray).svg.png" width="50" height="50" alt="BMW logo"></a>
+      <h1>BMW | Motors</h1>
+    </div>
+    <ul>
+      <li><a href="index.html">Početna</a></li>
+      <li><a href="galerija.html">Galerija</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+      <li><a href="info.html">Info</a></li>
+    </ul>
+  </nav>
+
+  <div class="slike">
+    <img class="slika" src="slike/slika_1.jpg" alt="Slika auta 1">
+    <img class="slika" src="slike/slika_2.png" alt="Slika auta 2">
+    <img class="slika" src="slike/slika_3.jpg" alt="Slika auta 3">
+    <img class="slika" src="slike/slika_4.jpg" alt="Slika auta 4">
+    <img class="slika" src="slike/slika_5.jpg" alt="Slika auta 5">
+    <img class="slika" src="slike/slika_6.jpg" alt="Slika auta 6">
+    <img class="slika" src="slike/slika_7.jpg" alt="Slika auta 7">
+    <img class="slika" src="slike/slika_8.jpg" alt="Slika auta 8">
+  </div>
+
+  <div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-img" src="" alt="">
+    <a class="prev">&#10094;</a>
+    <a class="next">&#10095;</a>
+  </div>
+
+  <script>
+    const images = document.querySelectorAll('.slika');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.querySelector('.lightbox-img');
+    const close = document.querySelector('.close');
+    const prev = document.querySelector('.prev');
+    const next = document.querySelector('.next');
+
+    let currentIndex = 0;
+
+    function showImage(index) {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = images[index].src;
+      currentIndex = index;
+    }
+
+    images.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        showImage(index);
+      });
+    });
+
+    close.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+
+    prev.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(currentIndex);
+    });
+
+    next.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
